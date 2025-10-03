@@ -1,0 +1,114 @@
+/* Global Cursor Styles - Make everything clickable look like a pointer */
+
+/* Basic interactive elements */
+button,
+.btn,
+a,
+[routerLink],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+select,
+option,
+label[for],
+input[type="checkbox"],
+input[type="radio"] {
+    cursor: pointer !important;
+}
+
+/* Icons */
+i,
+.fa,
+.fas,
+.far,
+.fab,
+.icon,
+[class*="fa-"] {
+    cursor: pointer !important;
+}
+
+/* Cards and containers */
+.card,
+.product-card,
+.brand-card,
+.category-card,
+.product,
+.brand,
+.category {
+    cursor: pointer !important;
+}
+
+/* Navigation */
+.navbar a,
+.nav-link,
+.nav-item,
+.dropdown-item,
+.menu-item {
+    cursor: pointer !important;
+}
+
+/* Interactive elements */
+.clickable,
+.interactive,
+.hoverable,
+[onclick] {
+    cursor: pointer !important;
+}
+
+/* Project specific */
+.add-to-cart,
+.add-to-wishlist,
+.cart-counter,
+.wishlist-counter,
+.lang-menu,
+.lang-option,
+.search-container input,
+.search-container button {
+    cursor: pointer !important;
+}
+
+/* Close buttons */
+.close,
+.btn-close,
+[aria-label="Close"] {
+    cursor: pointer !important;
+}
+
+/* Hover effects */
+button:hover,
+a:hover,
+.clickable:hover,
+.card:hover,
+.interactive:hover {
+    cursor: pointer !important;
+}
+
+/* Disabled elements should not have pointer cursor */
+button:disabled,
+a.disabled,
+.disabled,
+[disabled] {
+    cursor: not-allowed !important;
+}
+/* Fixed Navbar Styles */
+nav {
+  background-color: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  min-height: 80px;
+}
+
+.nav-scrolled {
+  background-color: white;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Ensure content doesn't hide behind fixed navbar */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}

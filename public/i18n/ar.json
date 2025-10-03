@@ -1,0 +1,90 @@
+{
+  "navbar": {
+    "home": "الرئيسية",
+    "products": "المنتجات",
+    "category": "التصنيفات",
+    "brands": "الماركات",
+    "wishlist": "المفضلة",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "cart": "سلة المشتريات",
+    "logout": "تسجيل الخروج"
+  },
+  "brands": {
+    "title": "جميع الماركات",
+    "visit": "زيارة",
+    "products": "المنتجات",
+    "noProducts": "لا توجد منتجات متاحة لهذه الماركة",
+    "newProductsSoon": "سيتم إضافة منتجات جديدة قريباً"
+  },
+  "products": {
+    "addToCart": "أضف للسلة",
+    "addToWishlist": "أضف للمفضلة",
+    "price": "السعر",
+    "rating": "التقييم",
+    "inStock": "متوفر",
+    "outOfStock": "غير متوفر",
+    "lowStock": "كمية قليلة"
+  },
+  "cart": {
+    "title": "سلة المشتريات",
+    "empty": "سلة المشتريات فارغة",
+    "total": "المجموع",
+    "checkout": "إتمام الشراء",
+    "remove": "إزالة",
+    "quantity": "الكمية"
+  },
+  "wishlist": {
+    "title": "قائمة المفضلة",
+    "empty": "قائمة المفضلة فارغة",
+    "addToCart": "أضف للسلة",
+    "remove": "إزالة من المفضلة"
+  },
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "success": "نجح",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب"
+  },
+  "search": {
+    "placeholder": "ابحث عن المنتجات، الماركات...",
+    "noResults": "لا توجد نتائج",
+    "searching": "جاري البحث...",
+    "clear": "مسح البحث",
+    "results": "نتائج البحث"
+  },
+  "order": {
+    "success": {
+      "title": "تم تأكيد طلبك بنجاح!",
+      "message": "شكراً لك على الشراء. تم تأكيد طلبك.",
+      "paymentConfirmed": "تم تأكيد الدفع",
+      "emailSent": "تم إرسال رسالة تأكيد إلى بريدك الإلكتروني",
+      "redirecting": "سيتم التوجيه للصفحة الرئيسية خلال",
+      "goHome": "الذهاب للرئيسية",
+      "viewOrders": "عرض طلباتي",
+      "thankYou": "شكراً لك على التسوق معنا!"
+    },
+    "checkout": {
+      "title": "إتمام الطلب",
+      "shippingAddress": "عنوان الشحن",
+      "orderSummary": "ملخص الطلب",
+      "placeOrder": "تأكيد الطلب",
+      "processing": "جاري المعالجة..."
+    },
+    "myOrders": "طلباتي",
+    "trackOrders": "تتبع وإدارة طلباتك",
+    "orderNumber": "طلب رقم",
+    "placedOn": "تم الطلب في",
+    "quantity": "الكمية",
+    "phone": "الهاتف",
+    "noOrders": "لا توجد طلبات بعد",
+    "startShopping": "لم تقم بأي طلبات بعد. ابدأ التسوق لرؤية طلباتك هنا.",
+    "shopNow": "تسوق الآن"
+  }
+}

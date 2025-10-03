@@ -1,0 +1,10 @@
+<h1 class="text-3xl font-bold my-10">Shop Popular Categories</h1>
+<owl-carousel-o [options]="customOptions">
+
+    @for (slide of categories; track slide._id) {
+      <ng-template carouselSlide [id]="slide._id">
+        <img [src]="slide.image" class="w-100 h-[260px]" [alt]="slide.name" [title]="slide.name">
+      </ng-template>
+    }
+
+  </owl-carousel-o>

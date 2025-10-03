@@ -1,0 +1,62 @@
+{
+  "navbar": {
+    "home": "Accueil",
+    "products": "Produits",
+    "category": "Catégorie",
+    "brands": "Marques",
+    "wishlist": "Favoris",
+    "login": "Connexion",
+    "register": "Inscription",
+    "cart": "Panier",
+    "logout": "Déconnexion"
+  },
+  "brands": {
+    "title": "Toutes les Marques",
+    "visit": "Visiter",
+    "products": "Produits",
+    "noProducts": "Aucun produit disponible pour cette marque",
+    "newProductsSoon": "De nouveaux produits seront ajoutés bientôt"
+  },
+  "products": {
+    "addToCart": "Ajouter au Panier",
+    "addToWishlist": "Ajouter aux Favoris",
+    "price": "Prix",
+    "rating": "Évaluation",
+    "inStock": "En Stock",
+    "outOfStock": "Rupture de Stock",
+    "lowStock": "Stock Faible"
+  },
+  "cart": {
+    "title": "Panier d'Achat",
+    "empty": "Votre panier est vide",
+    "total": "Total",
+    "checkout": "Commander",
+    "remove": "Supprimer",
+    "quantity": "Quantité"
+  },
+  "wishlist": {
+    "title": "Ma Liste de Souhaits",
+    "empty": "Votre liste de souhaits est vide",
+    "addToCart": "Ajouter au Panier",
+    "remove": "Supprimer des Favoris"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite",
+    "success": "Succès",
+    "cancel": "Annuler",
+    "save": "Sauvegarder",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "sort": "Trier"
+  },
+  "search": {
+    "placeholder": "Rechercher des produits, marques...",
+    "noResults": "Aucun résultat trouvé",
+    "searching": "Recherche en cours...",
+    "clear": "Effacer la recherche",
+    "results": "Résultats de recherche"
+  }
+}

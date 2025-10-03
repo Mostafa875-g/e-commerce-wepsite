@@ -1,0 +1,57 @@
+<div class="max-w-md mx-auto my-10 border border-gray-300 p-5 rounded-2xl">
+  <h1 class="font-bold mb-5">Register</h1>
+  <form [formGroup]="authForm" (ngSubmit)="getValues()">
+
+    <div class="mb-5">
+    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Your name</label>
+    <input formControlName="name"
+    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-main focus:border-main block w-full p-2.5"
+    placeholder="Type your name.."/>
+    <errors-message [control]="authForm.get('name')"></errors-message>
+  </div>
+
+    <div class="mb-5">
+    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Your email</label>
+    <input type="email" formControlName="email"
+    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-main focus:border-main block w-full p-2.5"
+    placeholder="Type your email.."/>
+   <errors-message [control]="authForm.get('email')"></errors-message>
+
+  </div>
+
+    <div class="mb-5">
+    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Your password</label>
+    <input type="password" formControlName="password"
+    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-main focus:border-main block w-full p-2.5"
+    placeholder="Type your password.."/>
+       <errors-message [control]="authForm.get('password')"></errors-message>
+  </div>
+
+    <div class="mb-5">
+    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Confiorm password</label>
+    <input type="password" formControlName="rePassword"
+    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-main focus:border-main block w-full p-2.5"
+    placeholder="confiorm password.."/>
+    <errors-message [control]="authForm"></errors-message>
+  </div>
+
+
+
+  <button [disabled]="isLoading" [disabled]="authForm.invalid" [class.bg-gray-300]="authForm.invalid"[class.bg-main]="authForm.valid"
+  class="rounded hover:bg-main/80 transition duration-500 text-white px-5 py-2 cursor-pointer">
+  @if(!isLoading){
+  Register
+  }@else {
+    loading...
+  }
+</button>
+
+
+  @if(errorMsg){
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relativ">
+      {{errorMsg}}
+    </div>
+  }
+
+  </form>
+</div>

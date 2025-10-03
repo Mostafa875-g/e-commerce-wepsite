@@ -1,0 +1,50 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="text-center mb-12">
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 max-w-md mx-auto">
+      <div class="w-32 h-32 mx-auto mb-4 bg-gray-50 rounded-xl flex items-center justify-center overflow-hidden">
+        <img [src]="brand.image" [alt]="brand.name"
+             class="max-w-full max-h-full object-contain">
+      </div>
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">{{ brand.name }}</h1>
+      <div class="w-16 h-1 bg-green-500 mx-auto rounded-full"></div>
+    </div>
+  </div>
+
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+      {{ brand.name }} {{ 'brands.products' | translate }}
+    </h2>
+
+    @if (isLoading) {
+      <div class="flex justify-center items-center py-16">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500"></div>
+      </div>
+    }
+
+    @else if (products.length > 0) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        @for (product of products; track product._id) {
+          <product-card
+            [product]="product"
+            (addToCart)="addToCart($event)"
+            (addToWishlist)="addToWishlist($event)">
+          </product-card>
+        }
+      </div>
+    }
+
+    @else {
+      <div class="text-center py-16">
+        <div class="text-gray-400 text-6xl mb-4">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-600 mb-2">
+          {{ 'brands.noProducts' | translate }}
+        </h3>
+        <p class="text-gray-500">
+          {{ 'brands.newProductsSoon' | translate }}
+        </p>
+      </div>
+    }
+  </div>
+</div>

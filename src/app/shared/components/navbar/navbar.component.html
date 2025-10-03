@@ -1,0 +1,101 @@
+<nav [class.nav-scrolled]="isScrolled"
+     class="fixed top-0 left-0 w-full z-50 transition-all rounded-2xl duration-300 bg-white shadow-md">
+  <div class="flex max-w-screen-xl flex-wrap md:flex-nowrap mx-auto justify-between p-4">
+    <div class="logo">
+      <a routerLink="/home">
+        <img src="./images/freshcart-logo.svg" class="w-40 md:w-48 h-auto">
+      </a>
+    </div>
+
+    @if(authType=='user'){
+      <div class="search-wrapper flex-grow max-w-md mx-4 hidden md:block">
+        <app-search
+          [placeholder]="'search.placeholder'"
+          (searchChange)="onSearch($event)"
+          (searchSubmit)="onSearchSubmit($event)">
+        </app-search>
+      </div>
+    }
+
+    <button (click)="toggleMobile()" class="md:hidden cursor-pointer">
+      <i class="fa-solid fa-bars text-[25px]"></i>
+    </button>
+
+    <div [class.hidden]="!isMobileOpen"
+      class="links my-5 md:my-auto grow md:flex w-full flex-wrap md:flex-row flex-col justify-between px-10">
+      @if(authType=='user'){
+        <div class="search-wrapper w-full mb-4 md:hidden">
+          <app-search
+            [placeholder]="'search.placeholder'"
+            (searchChange)="onSearch($event)"
+            (searchSubmit)="onSearchSubmit($event)">
+          </app-search>
+        </div>
+      }
+
+      @if(authType=='user'){
+        <ul class="flex gap-4 flex-col md:flex-row">
+          <li><a routerLink="/home" routerLinkActive="text-main" class="hover:text-main">{{'navbar.home' | translate}}</a></li>
+          <li><a routerLink="/products" routerLinkActive="text-main" class="hover:text-main">{{'navbar.products' | translate}}</a></li>
+          <li><a routerLink="/category" routerLinkActive="text-main" class="hover:text-main">{{'navbar.category' | translate}}</a></li>
+          <li><a routerLink="/brands" routerLinkActive="text-main" class="hover:text-main">{{'navbar.brands' | translate}}</a></li>
+          <li>
+            <a routerLink="/wishlist" routerLinkActive="text-main" class="hover:text-main relative">
+              {{'navbar.wishlist' | translate}}
+              <i class="fa-solid fa-heart"></i>
+              @if(wishlistCounter > 0) {
+                <div class="absolute inline-flex items-center justify-center text-xs font-bold text-white p-[3px] bg-red-500 rounded-full -top-3 -right-3">
+                  {{wishlistCounter}}
+                </div>
+              }
+            </a>
+          </li>
+          <li>
+            <a routerLink="/orders" routerLinkActive="text-main" class="hover:text-main">
+              <i class="fa-solid fa-shopping-bag mr-1"></i>
+              {{'order.myOrders' | translate}}
+            </a>
+          </li>
+        </ul>
+      }
+
+      <ul class="flex gap-4 ms-auto border-t md:border-0 md:flex-row items-center">
+
+        @if(authType=='auth'){
+          <li><a routerLink="/auth/login" routerLinkActive="text-main" class="hover:text-main">{{'navbar.login' | translate}}</a></li>
+          <li><a routerLink="/auth/register" routerLinkActive="text-main" class="hover:text-main">{{'navbar.register' | translate}}</a></li>
+        }@else {
+          <li>
+            <a routerLink="/cart" routerLinkActive="text-main" class="hover:text-main relative">
+              {{'navbar.cart' | translate}}
+              <i class="fa-solid fa-cart-shopping"></i>
+              <div class="absolute inline-flex items-center justify-center text-xs font-bold text-white p-[3px] bg-black rounded-full -top-3 -right-3">
+                {{cartCounter}}
+              </div>
+            </a>
+          </li>
+          <li>
+            <a (click)="logout()" routerLink="/auth/logout" routerLinkActive="text-main" class="hover:text-main">
+              {{'navbar.logout' | translate}}
+            </a>
+          </li>
+        }
+
+        <li class="relative lang-menu">
+          <button (click)="toggleLangMenu()"
+                  class="flex items-center gap-2 px-3 py-1 border rounded cursor-pointer hover:bg-gray-100">
+            🌐
+          </button>
+
+          @if(isLangOpen){
+            <ul class="absolute right-0 mt-2 bg-white border rounded shadow-md min-w-[120px] z-50">
+              <li><a (click)="switchLanguage('en')" class="block px-3 py-1 hover:bg-gray-200 cursor-pointer">🇬🇧 English</a></li>
+              <li><a (click)="switchLanguage('ar')" class="block px-3 py-1 hover:bg-gray-200 cursor-pointer">🇪🇬 عربي</a></li>
+              <li><a (click)="switchLanguage('fr')" class="block px-3 py-1 hover:bg-gray-200 cursor-pointer">🇫🇷 Français</a></li>
+            </ul>
+          }
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

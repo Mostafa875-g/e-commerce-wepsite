@@ -1,0 +1,61 @@
+
+@if (isLoaded) {
+  @if (cartDetails.numOfCartItems != 0) {
+    <section class="container mx-auto my-10 bg-white shadow-md p-8 rounded-2xl">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">🛒 Shopping Cart</h1>
+        <button (click)="clearAllCart()" 
+                [disabled]="isClearingCart"
+                [class]="isClearingCart ? 
+                  'bg-red-400 cursor-not-allowed text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm sm:text-base' :
+                  'bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2 text-sm sm:text-base'">
+          @if(isClearingCart) {
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <span class="hidden sm:inline">Clearing...</span>
+            <span class="sm:hidden">Clearing</span>
+          } @else {
+            <i class="fa-solid fa-trash"></i>
+            <span class="hidden sm:inline">Clear All</span>
+            <span class="sm:hidden">Clear</span>
+          }
+        </button>
+      </div>
+      
+      <p class="text-lg text-green-700 mb-6">
+        Total Cart Price:
+        <span class="font-semibold">{{ cartDetails.data.totalCartPrice| currency : "GBP" }}</span>
+      </p>
+
+      <div class="divide-y divide-gray-200">
+        @for (product of cartDetails.data.products; track $index) {
+          <app-cart-item
+            (updateQty)="updateQuantity($event.id, $event.count)"
+            (removeItem)="removeItem($event)"
+            [product]="product"
+            class="py-4"
+          ></app-cart-item>
+        }
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 mt-10">
+        <a routerLink="/products"
+           class="bg-green-600 hover:bg-green-700 transition text-white px-6 py-3
+                  rounded-lg shadow-md hover:shadow-lg w-full md:w-auto text-center">
+          ← Continue Shopping
+        </a>
+
+        <a [routerLink]="['/address', cartDetails.cartId]"
+           class="bg-black hover:bg-gray-900 transition text-white px-6 py-3
+                  rounded-lg shadow-md hover:shadow-lg w-full md:w-auto text-center">
+          Check Out ({{ cartDetails.data.totalCartPrice }} EGP)
+        </a>
+      </div>
+    </section>
+  }
+  @else {
+    <h2 class="my-10 text-center text-gray-500 text-3xl">🛒 Your Cart is Empty</h2>
+  }
+}
+@else {
+  <h2 class="my-10 text-center text-gray-400 text-2xl animate-pulse">Loading...</h2>
+}

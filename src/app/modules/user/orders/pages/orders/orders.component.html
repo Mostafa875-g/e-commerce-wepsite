@@ -1,0 +1,107 @@
+<div class="container mx-auto px-4 py-8">
+
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">
+      {{ 'order.myOrders' | translate }}
+    </h1>
+    <p class="text-gray-600">
+      {{ 'order.trackOrders' | translate }}
+    </p>
+  </div>
+
+  @if (isLoading) {
+    <div class="flex justify-center items-center py-16">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500"></div>
+    </div>
+  }
+
+  @else if (orders.length > 0) {
+    <div class="space-y-6">
+      @for (order of orders; track order._id) {
+        <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+
+          <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-800">
+                  {{ 'order.orderNumber' | translate }}: #{{ order._id.slice(-8) }}
+                </h3>
+                <p class="text-sm text-gray-600">
+                  {{ 'order.placedOn' | translate }}: {{ formatDate(order.createdAt) }}
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span [class]="getOrderStatusClass(order.status)"
+                      class="px-3 py-1 rounded-full text-sm font-medium">
+                  {{ order.status || 'Pending' }}
+                </span>
+                <span class="text-lg font-bold text-green-600">
+                £E{{ order.totalOrderPrice }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6">
+            @if (order.cartItems && order.cartItems.length > 0) {
+              <div class="space-y-4">
+                @for (item of order.cartItems; track item._id) {
+                  <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                    <img [src]="item.product.imageCover"
+                         [alt]="item.product.title"
+                         class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-grow">
+                      <h4 class="font-medium text-gray-800">{{ item.product.title }}</h4>
+                      <p class="text-sm text-gray-600">
+                        {{ 'order.quantity' | translate }}: {{ item.count }} × £E{{ item.price }}
+                      </p>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-semibold text-gray-800">
+                        £E{{ item.count * item.price }}
+                      </p>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (order.shippingAddress) {
+              <div class="mt-6 pt-6 border-t border-gray-200">
+                <h4 class="font-medium text-gray-800 mb-2">
+                  {{ 'order.shippingAddress' | translate }}
+                </h4>
+                <p class="text-sm text-gray-600">
+                  {{ order.shippingAddress.details }}, {{ order.shippingAddress.city }}
+                </p>
+                <p class="text-sm text-gray-600">
+                  {{ 'order.phone' | translate }}: {{ order.shippingAddress.phone }}
+                </p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @else {
+    <div class="text-center py-16">
+      <div class="text-gray-400 text-6xl mb-4">
+        <i class="fa-solid fa-shopping-bag"></i>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-600 mb-2">
+        {{ 'order.noOrders' | translate }}
+      </h3>
+      <p class="text-gray-500 mb-6">
+        {{ 'order.startShopping' | translate }}
+      </p>
+      <a routerLink="/products"
+         class="inline-flex items-center px-6 py-3 bg-green-600 hover:bg-green-700
+                text-white font-medium rounded-lg transition-colors duration-200">
+        <i class="fa-solid fa-shopping-cart mr-2"></i>
+        {{ 'order.shopNow' | translate }}
+      </a>
+    </div>
+  }
+</div>

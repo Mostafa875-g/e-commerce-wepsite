@@ -1,0 +1,144 @@
+/* Global Cursor Styles for Interactive Elements */
+
+/* Buttons */
+button,
+.btn,
+[role="button"] {
+  cursor: pointer !important;
+}
+
+/* Links */
+a,
+[routerLink],
+[href] {
+  cursor: pointer !important;
+}
+
+/* Form Controls */
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+select,
+option {
+  cursor: pointer !important;
+}
+
+/* Checkboxes and Radio buttons */
+input[type="checkbox"],
+input[type="radio"],
+label[for] {
+  cursor: pointer !important;
+}
+
+/* Interactive Icons */
+i.fa,
+i.fas,
+i.far,
+i.fab,
+.icon,
+[class*="fa-"] {
+  cursor: pointer !important;
+}
+
+/* Cards and Clickable Elements */
+.card,
+.product-card,
+.brand-card,
+.clickable,
+[onclick] {
+  cursor: pointer !important;
+}
+
+/* Dropdown and Menu Items */
+.dropdown-item,
+.menu-item,
+.nav-item,
+li[routerLink],
+ul li a {
+  cursor: pointer !important;
+}
+
+/* Images that are clickable */
+img[routerLink],
+img[onclick],
+.clickable-image {
+  cursor: pointer !important;
+}
+
+/* Custom Interactive Classes */
+.interactive,
+.hoverable,
+.clickable-element {
+  cursor: pointer !important;
+}
+
+/* Specific to your project */
+.add-to-cart,
+.add-to-wishlist,
+.product-item,
+.brand-item,
+.category-item {
+  cursor: pointer !important;
+}
+
+/* Language switcher */
+.lang-menu,
+.lang-option {
+  cursor: pointer !important;
+}
+
+/* Search elements */
+.search-container input,
+.search-container button {
+  cursor: pointer !important;
+}
+
+/* Cart and Wishlist counters */
+.cart-counter,
+.wishlist-counter {
+  cursor: pointer !important;
+}
+
+/* Pagination */
+.pagination li,
+.pagination a,
+.page-link {
+  cursor: pointer !important;
+}
+
+/* Tabs */
+.nav-tabs li,
+.nav-tabs a,
+.tab-item {
+  cursor: pointer !important;
+}
+
+/* Close buttons */
+.close,
+.btn-close,
+[aria-label="Close"] {
+  cursor: pointer !important;
+}
+
+/* Hover effects enhancement */
+button:hover,
+a:hover,
+.clickable:hover {
+  cursor: pointer !important;
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+/* Disabled elements should not have pointer cursor */
+button:disabled,
+a.disabled,
+.disabled,
+[disabled] {
+  cursor: not-allowed !important;
+}
+
+/* Loading states */
+.loading,
+.spinner {
+  cursor: wait !important;
+}

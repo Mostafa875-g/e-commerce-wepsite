@@ -1,0 +1,90 @@
+{
+  "navbar": {
+    "home": "Home",
+    "products": "Products",
+    "category": "Category",
+    "brands": "Brands",
+    "wishlist": "Wishlist",
+    "login": "Login",
+    "register": "Register",
+    "cart": "Cart",
+    "logout": "Logout"
+  },
+  "brands": {
+    "title": "All Brands",
+    "visit": "Visit",
+    "products": "Products",
+    "noProducts": "No products available for this brand",
+    "newProductsSoon": "New products will be added soon"
+  },
+  "products": {
+    "addToCart": "Add to Cart",
+    "addToWishlist": "Add to Wishlist",
+    "price": "Price",
+    "rating": "Rating",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "lowStock": "Low Stock"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "total": "Total",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "quantity": "Quantity"
+  },
+  "wishlist": {
+    "title": "My Wishlist",
+    "empty": "Your wishlist is empty",
+    "addToCart": "Add to Cart",
+    "remove": "Remove from Wishlist"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort"
+  },
+  "search": {
+    "placeholder": "Search for products, brands...",
+    "noResults": "No results found",
+    "searching": "Searching...",
+    "clear": "Clear search",
+    "results": "Search Results"
+  },
+  "order": {
+    "success": {
+      "title": "Order Placed Successfully!",
+      "message": "Thank you for your purchase. Your order has been confirmed.",
+      "paymentConfirmed": "Payment Confirmed",
+      "emailSent": "Confirmation email sent to your inbox",
+      "redirecting": "Redirecting to home page in",
+      "goHome": "Go to Home",
+      "viewOrders": "View My Orders",
+      "thankYou": "Thank you for shopping with us!"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "shippingAddress": "Shipping Address",
+      "orderSummary": "Order Summary",
+      "placeOrder": "Place Order",
+      "processing": "Processing..."
+    },
+    "myOrders": "My Orders",
+    "trackOrders": "Track and manage your orders",
+    "orderNumber": "Order",
+    "placedOn": "Placed on",
+    "quantity": "Qty",
+    "phone": "Phone",
+    "noOrders": "No orders yet",
+    "startShopping": "You haven't placed any orders yet. Start shopping to see your orders here.",
+    "shopNow": "Shop Now"
+  }
+}

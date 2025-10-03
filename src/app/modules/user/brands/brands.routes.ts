@@ -1,0 +1,14 @@
+import { Routes } from "@angular/router";
+
+export const BRANDS_ROUTES: Routes = [
+    {
+        path: 'brands',
+        loadComponent: () => import('./pages/brands/brands.component').then((c) => c.BrandsComponent),
+        title: 'Brands'
+    },
+    {
+        path: 'brands/:id',
+        loadComponent: () => import('./pages/brand-details/brand-details.component').then((c) => c.BrandDetailsComponent),
+        title: 'Brand Details'
+    }
+]

@@ -1,0 +1,9 @@
+<section class="my-8">
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-6">
+        @for (product of products; track $index) {
+        <product-card [product]="product" (addToWishlist)="addToWishlist($event)"
+            (addToCart)="addToCart($event)"></product-card>
+        }
+    </div>
+</section>
+

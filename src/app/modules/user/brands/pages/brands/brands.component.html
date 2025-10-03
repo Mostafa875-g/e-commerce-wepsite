@@ -1,0 +1,25 @@
+<div class="container mx-auto px-4 py-16 text-left" dir="ltr">
+
+  <div class="text-center mb-16 relative">
+    <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
+                 w-40 h-40 bg-amber-100 rounded-full blur-3xl opacity-40 -z-10"></span>
+
+    <h1 class="text-5xl font-extrabold tracking-tight relative inline-block">
+      <span class="bg-main bg-clip-text text-transparent">
+        {{ 'brands.title' | translate }}
+      </span>
+    </h1>
+
+     <div class="mt-5 w-24 h-1.5 bg-gradient-to-r from-white to-white rounded-full mx-auto animate-pulse">
+        </div>
+    </div>
+
+
+
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    @for (brand of brandList; track $index) {
+      <app-brand-item [brand]="brand"></app-brand-item>
+    }
+  </div>
+</div>

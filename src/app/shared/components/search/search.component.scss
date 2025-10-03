@@ -1,0 +1,102 @@
+.search-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  border-radius: 0 0 0.75rem 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.search-results::-webkit-scrollbar {
+  width: 6px;
+}
+
+.search-results::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.search-results::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+input:focus {
+  transform: translateY(-1px);
+}
+
+input:hover {
+  border-color: #d1d5db;
+}
+
+[dir="rtl"] input {
+  padding-left: 3rem;
+  padding-right: 2.5rem;
+}
+
+[dir="rtl"] .absolute.inset-y-0.left-0 {
+  left: auto;
+  right: 0;
+  padding-left: 0;
+  padding-right: 0.75rem;
+}
+
+[dir="rtl"] .absolute.inset-y-0.right-0 {
+  right: auto;
+  left: 0;
+  padding-right: 0;
+  padding-left: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .search-container {
+    max-width: 100%;
+  }
+
+  input {
+    font-size: 16px;
+  }
+}
+
+button svg {
+  transition: transform 0.2s ease;
+}
+
+button:hover svg {
+  transform: scale(1.1);
+}
+
+.search-loading {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-loading svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
