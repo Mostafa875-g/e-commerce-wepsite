@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ErrorsMessageComponent } from '../../../../../shared/components/errors-message/errors-message.component';
@@ -6,7 +7,7 @@ import { OrderService } from '../../services/order.service';
 
 @Component({
   selector: 'app-address',
-  imports: [ErrorsMessageComponent,ReactiveFormsModule],
+  imports: [ErrorsMessageComponent,ReactiveFormsModule,NgClass],
   templateUrl: './address.component.html',
   styleUrl: './address.component.scss'
 })

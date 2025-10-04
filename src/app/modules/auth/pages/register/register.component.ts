@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { ErrorsMessageComponent } from "../../../../shared/components/errors-message/errors-message.component";
 import { error } from 'console';
@@ -6,7 +7,7 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, ErrorsMessageComponent],
+  imports: [ReactiveFormsModule, ErrorsMessageComponent, NgClass],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
 })

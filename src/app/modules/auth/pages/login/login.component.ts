@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { ErrorsMessageComponent } from '../../../../shared/components/errors-message/errors-message.component';
 import { FormGroup,FormControl,Validators,AbstractControl, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
@@ -7,7 +8,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, ErrorsMessageComponent],
+  imports: [ReactiveFormsModule, ErrorsMessageComponent, NgClass],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
@@ -26,7 +27,7 @@ getValues(){
   if (this.authForm.valid){
     this.isLoading = true
     this.authService.login(this.authForm.value).subscribe({
-      next: (res) => {
+      next: (res: any) => {
         console.log(res);
         if (res.message == 'success'){
           this.authService.saveToken(res.token)
