@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "framework": "angular",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/fresh-cart/browser",
+  "installCommand": "npm install --legacy-peer-deps",
+  "functions": {
+    "src/server.ts": {
+      "runtime": "nodejs18.x"
+    }
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
